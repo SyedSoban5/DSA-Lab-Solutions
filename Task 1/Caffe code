@@ -1,0 +1,35 @@
+#include <iostream>
+using namespace std;
+
+int main() 
+{
+	int	PE=30;
+	int PL=50;
+	int PC=80;
+	int *Pespresso = &PE;
+	int *Platte = &PL;
+	int *Pcappuccino = &PC;
+	
+	float QE,QL,QC;
+	float *Qespresso = &QE;
+	float *Qlatte = &QL;
+	float *Qcappuccino = &QC;
+	
+	cout<<"Enter Espresso quantity: ";
+	cin>>*Qespresso;
+	cout<<"Enter Espresso quantity: ";
+	cin>>*Qlatte;
+	cout<<"Enter Espresso quantity: ";
+	cin>>*Qcappuccino;
+	
+	float totalbill = (*Qespresso * *Pespresso) + (*Qlatte * *Platte) + (*Qcappuccino * *Pcappuccino);
+	float *total = &totalbill;
+	cout<<"\n---Cafe Bill---"<<endl;
+	cout<<"Espresso ( "<<*Qespresso<<" x "<<*Pespresso<<") ="<<*Qespresso * *Pespresso<<endl;
+	cout<<"Latte ( "<<*Qlatte<<" x "<<*Platte<<") ="<<*Qlatte * *Platte<<endl;
+	cout<<"Cappuccino ( "<<*Qcappuccino<<" x "<<*Pcappuccino<<") ="<<*Qcappuccino * *Pcappuccino<<endl;
+	cout<<"--------------"<<endl;
+	cout<<"Total Bill: "<<*total<<endl;
+	
+	return 0;
+}
